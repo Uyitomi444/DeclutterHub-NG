@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>DeclutterHub NG — Buy, Sell, and Declutter Smarter</title>
+    <meta name="title" content="DeclutterHub NG — Buy, Sell, and Declutter Smarter" />
+    <meta name="description" content="DeclutterHub NG is Nigeria’s modern online marketplace for buying and selling gadgets, clothing, furniture, and vehicles easily and securely." />
+    <meta name="keywords" content="buy and sell nigeria, online marketplace, declutter, second-hand, thrift, lagos, abuja" />
+    <meta name="author" content="DeclutterHub NG" />
+    <link rel="canonical" href="https://declutterhub.ng/" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://declutterhub.ng/" />
+    <meta property="og:title" content="DeclutterHub NG — Buy, Sell, and Declutter Smarter" />
+    <meta property="og:description" content="Turn your unused items into cash on Nigeria's most elegant marketplace." />
+    <meta property="og:image" content="/assets/preview-banner.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://declutterhub.ng/" />
+    <meta property="twitter:title" content="DeclutterHub NG — Buy, Sell, and Declutter Smarter" />
+    <meta property="twitter:description" content="Turn your unused items into cash on Nigeria's most elegant marketplace." />
+    <meta property="twitter:image" content="/assets/preview-banner.png" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#FDFBF6" />
+
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.23.0?deps=react@18.2.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.372.0?deps=react@18.2.0",
+    "swiper": "https://esm.sh/swiper@11.1.3",
+    "swiper/react": "https://esm.sh/swiper@11.1.3/react?deps=react@18.2.0",
+    "swiper/modules": "https://esm.sh/swiper@11.1.3/modules",
+    "framer-motion": "https://esm.sh/framer-motion@11.2.10?deps=react@18.2.0,react-dom@18.2.0",
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "swiper/": "https://esm.sh/swiper@^12.0.3/"
+  }
+}
+</script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'background-light': '#FDFBF6', // Soft cream
+              'background-dark': '#1A1A1A',
+              'primary-light': '#3C3C3B', // Dark brown-gray
+              'primary-dark': '#EAEAEA',
+              'secondary-light': '#777777',
+              'secondary-dark': '#A0A0A0',
+              'accent': '#D4AF37', // Muted Gold
+              'accent-hover': '#C09B2D',
+            },
+            fontFamily: {
+              'sans': ['Lato', 'sans-serif'],
+              'serif': ['Poppins', 'serif'],
+            },
+            transitionProperty: {
+              'height': 'height',
+              'spacing': 'margin, padding',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+      /* From Uiverse.io by fthisilak - Pay Button */
+      .pay-btn {
+        position: relative;
+        padding: 12px 24px;
+        font-size: 16px;
+        background: #1a1a1a;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .pay-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      .pay-btn:disabled {
+        background-color: #A0A0A0;
+        cursor: wait;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .icon-container {
+        position: relative;
+        width: 24px;
+        height: 24px;
+      }
+
+      .icon-container .icon {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 24px;
+        height: 24px;
+        color: #22c55e;
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .icon-container .default-icon {
+        opacity: 1;
+        visibility: visible;
+        color: white;
+      }
+
+      .pay-btn:hover .icon {
+        animation: none;
+      }
+
+      .pay-btn:hover .wallet-icon {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .pay-btn:hover .card-icon {
+        animation: iconRotate 2.5s infinite;
+        animation-delay: 0s;
+      }
+
+      .pay-btn:hover .payment-icon {
+        animation: iconRotate 2.5s infinite;
+        animation-delay: 0.5s;
+      }
+
+      .pay-btn:hover .dollar-icon {
+        animation: iconRotate 2.5s infinite;
+        animation-delay: 1s;
+      }
+
+      .pay-btn:hover .check-icon {
+        animation: iconRotate 2.5s infinite;
+        animation-delay: 1.5s;
+      }
+
+      .pay-btn:active .icon {
+        animation: none;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .pay-btn:active .check-icon {
+        animation: checkmarkAppear 0.6s ease forwards;
+        visibility: visible;
+      }
+
+      .btn-text {
+        font-weight: 600;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      @keyframes iconRotate {
+        0% {
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(10px) scale(0.5);
+        }
+        5% {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0) scale(1);
+        }
+        15% {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0) scale(1);
+        }
+        20% {
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-10px) scale(0.5);
+        }
+        100% {
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-10px) scale(0.5);
+        }
+      }
+
+      @keyframes checkmarkAppear {
+        0% {
+          opacity: 0;
+          transform: scale(0.5) rotate(-45deg);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.2) rotate(0deg);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+      }
+
+      /* From Uiverse.io by david-mohseni - Social Icons */
+      .wrapper {
+        display: inline-flex;
+        list-style: none;
+      }
+
+      .wrapper .icon {
+        position: relative;
+        background: transparent;
+        border-radius: 50%;
+        margin: 10px;
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        color: #A0A0A0;
+      }
+      
+      .wrapper .icon:hover {
+        color: #fff;
+      }
+
+      .wrapper .tooltip {
+        position: absolute;
+        top: 0;
+        font-size: 14px;
+        background: #fff;
+        color: #fff;
+        padding: 5px 8px;
+        border-radius: 5px;
+        box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      .wrapper .tooltip::before {
+        position: absolute;
+        content: "";
+        height: 8px;
+        width: 8px;
+        background: #fff;
+        bottom: -3px;
+        left: 50%;
+        transform: translate(-50%) rotate(45deg);
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      .wrapper .icon:hover .tooltip {
+        top: -45px;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .wrapper .icon:hover span,
+      .wrapper .icon:hover .tooltip {
+        text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+      }
+
+      .wrapper .facebook:hover,
+      .wrapper .facebook:hover .tooltip,
+      .wrapper .facebook:hover .tooltip::before {
+        background: #1877f2;
+        color: #fff;
+      }
+
+      .wrapper .twitter:hover,
+      .wrapper .twitter:hover .tooltip,
+      .wrapper .twitter:hover .tooltip::before {
+        background: #1da1f2;
+        color: #fff;
+      }
+
+      .wrapper .instagram:hover,
+      .wrapper .instagram:hover .tooltip,
+      .wrapper .instagram:hover .tooltip::before {
+        background: #e4405f;
+        color: #fff;
+      }
+
+      /* From Uiverse.io by JaydipPrajapati1910 - Tooltip Button */
+      .tooltip-button {
+        --width: 150px;
+        --height: 45px;
+        --tooltip-height: 35px;
+        --tooltip-width: 90px;
+        --gap-between-tooltip-to-button: 18px;
+        --button-color: #3C3C3B;
+        --tooltip-color: #fff;
+        width: var(--width);
+        height: var(--height);
+        background: var(--button-color);
+        position: relative;
+        text-align: center;
+        border-radius: 0.45em;
+        font-family: "Arial";
+        transition: background 0.3s;
+        display: block;
+        color: var(--tooltip-color);
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .tooltip-button:hover {
+        background: #222;
+      }
+
+      .tooltip-button::before {
+        position: absolute;
+        content: attr(data-tooltip);
+        width: var(--tooltip-width);
+        height: var(--tooltip-height);
+        background-color: #555;
+        font-size: 0.9rem;
+        color: #fff;
+        border-radius: .25em;
+        line-height: var(--tooltip-height);
+        bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) + 10px);
+        left: calc(50% - var(--tooltip-width) / 2);
+      }
+
+      .tooltip-button::after {
+        position: absolute;
+        content: '';
+        width: 0;
+        height: 0;
+        border: 10px solid transparent;
+        border-top-color: #555;
+        left: calc(50% - 10px);
+        bottom: calc(100% + var(--gap-between-tooltip-to-button) - 10px);
+      }
+
+      .tooltip-button::after,.tooltip-button::before {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.5s;
+      }
+
+      .tooltip-button .text {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tooltip-button-wrapper,.tooltip-button .text,.tooltip-button .icon {
+        overflow: hidden;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        color: #fff;
+      }
+
+      .tooltip-button .text {
+        top: 0
+      }
+
+      .tooltip-button .text,.tooltip-button .icon {
+        transition: top 0.5s;
+      }
+
+      .tooltip-button .icon {
+        color: #fff;
+        top: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tooltip-button .icon svg {
+        width: 24px;
+        height: 24px;
+      }
+      
+      .tooltip-button:hover .text {
+        top: -100%;
+      }
+
+      .tooltip-button:hover .icon {
+        top: 0;
+      }
+
+      .tooltip-button:hover:before,.tooltip-button:hover:after {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .tooltip-button:hover:after {
+        bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) - 20px);
+      }
+
+      .tooltip-button:hover:before {
+        bottom: calc(var(--height) + var(--gap-between-tooltip-to-button));
+      }
+
+      /* From Uiverse.io by Yaya12085 - Success Card */
+      .success-card {
+        overflow: hidden;
+        position: relative;
+        text-align: left;
+        border-radius: 0.5rem;
+        max-width: 320px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        background-color: #fff;
+      }
+
+      .success-card .dismiss {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem 1rem;
+        background-color: #fff;
+        color: black;
+        border: 2px solid #D1D5DB;
+        font-size: 1rem;
+        font-weight: 300;
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        transition: .3s ease;
+      }
+
+      .success-card .dismiss:hover {
+        background-color: #ee0d0d;
+        border: 2px solid #ee0d0d;
+        color: #fff;
+      }
+
+      .success-card .header {
+        padding: 1.25rem 1rem 1rem 1rem;
+      }
+
+      .success-card .image {
+        display: flex;
+        margin-left: auto;
+        margin-right: auto;
+        background-color: #e2feee;
+        flex-shrink: 0;
+        justify-content: center;
+        align-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 9999px;
+        animation: animate .6s linear alternate-reverse infinite;
+        transition: .6s ease;
+      }
+
+      .success-card .image svg {
+        color: #0afa2a;
+        width: 2rem;
+        height: 2rem;
+      }
+
+      .success-card .content {
+        margin-top: 0.75rem;
+        text-align: center;
+      }
+
+      .success-card .title {
+        color: #066e29;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.5rem;
+      }
+
+      .success-card .message {
+        margin-top: 0.5rem;
+        color: #595b5f;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+      }
+
+      .success-card .actions {
+        margin: 0.75rem 1rem;
+      }
+
+      .success-card .history {
+        display: inline-flex;
+        padding: 0.5rem 1rem;
+        background-color: #1aa06d;
+        color: #ffffff;
+        font-size: 1rem;
+        line-height: 1.5rem;
+        font-weight: 500;
+        justify-content: center;
+        width: 100%;
+        border-radius: 0.375rem;
+        border: none;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      }
+
+      .success-card .track {
+        display: inline-flex;
+        margin-top: 0.75rem;
+        padding: 0.5rem 1rem;
+        color: #242525;
+        font-size: 1rem;
+        line-height: 1.5rem;
+        font-weight: 500;
+        justify-content: center;
+        width: 100%;
+        border-radius: 0.375rem;
+        border: 1px solid #D1D5DB;
+        background-color: #fff;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      }
+
+      @keyframes animate {
+        from {
+          transform: scale(1);
+        }
+
+        to {
+          transform: scale(1.09);
+        }
+      }
+      
+      /* From Uiverse.io by akshat-patel28 - Button Container */
+      .button-container {
+        display: flex;
+        background-color: #f5f5f5;
+        border: 1px solid #e5e5e5;
+        width: auto;
+        height: 40px;
+        align-items: center;
+        justify-content: space-around;
+        border-radius: 10px;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+      }
+      .dark .button-container {
+        background-color: #374151;
+        border-color: #4b5563;
+      }
+
+      .button-container .action-button {
+        outline: 0 !important;
+        border: 0 !important;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all ease-in-out 0.3s;
+        cursor: pointer;
+      }
+
+      .button-container .action-button:hover {
+        transform: translateY(-3px);
+      }
+
+      .button-container .icon {
+        font-size: 20px;
+      }
+
+      /* Carousel CSS */
+      .carousel-container {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+        border-radius: 24px;
+        padding: 16px;
+        --outer-r: 24px;
+        --p-distance: 16px;
+      }
+      .dark .carousel-container { border-color: #374151; }
+
+      .carousel-track { display: flex; }
+
+      .carousel-item {
+        position: relative;
+        display: flex;
+        flex-shrink: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        border: 1px solid #e5e7eb;
+        border-radius: calc(var(--outer-r) - var(--p-distance));
+        background-color: #FDFBF6;
+        overflow: hidden;
+        cursor: grab;
+      }
+      .dark .carousel-item { background-color: #1A1A1A; border-color: #374151;}
+
+      .carousel-item:active { cursor: grabbing; }
+
+      .carousel-item-header {
+        margin-bottom: 16px;
+        padding: 20px;
+        padding-top: 20px;
+      }
+
+      .carousel-icon-container {
+        display: flex;
+        height: 28px;
+        width: 28px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: #D4AF37;
+      }
+
+      .carousel-icon {
+        height: 16px;
+        width: 16px;
+        color: #3C3C3B;
+      }
+
+      .carousel-item-content {
+        padding: 20px;
+        padding-bottom: 20px;
+      }
+
+      .carousel-item-title {
+        margin-bottom: 4px;
+        font-weight: 900;
+        font-size: 18px;
+      }
+
+      .carousel-item-description {
+        font-size: 14px;
+      }
+
+      .carousel-indicators-container {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .carousel-indicators {
+        margin-top: 16px;
+        display: flex;
+        width: 150px;
+        justify-content: space-between;
+        padding: 0 32px;
+      }
+
+      .carousel-indicator {
+        height: 8px;
+        width: 8px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background-color 150ms;
+      }
+
+      .carousel-indicator.active {
+        background-color: #3C3C3B;
+      }
+      .dark .carousel-indicator.active { background-color: #EAEAEA; }
+
+      .carousel-indicator.inactive {
+        background-color: #d1d5db;
+      }
+      .dark .carousel-indicator.inactive { background-color: #4b5563; }
+
+      /* Dock CSS */
+      .dock-outer {
+        margin: 0 0.5rem;
+        display: flex;
+        max-width: 100%;
+        align-items: center;
+        height: auto !important; /* Override inline style from component */
+        position: relative;
+      }
+
+      .dock-panel {
+        display: flex;
+        align-items: flex-end;
+        width: fit-content;
+        gap: 0.5rem;
+        border-radius: 1rem;
+        background-color: #fdfbf6;
+        border: 1px solid #e5e7eb;
+        padding: 0.5rem;
+      }
+      .dark .dock-panel {
+        background-color: #111827;
+        border: 1px solid #374151;
+      }
+      
+      .dock-item {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background-color: #fdfbf6;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        cursor: pointer;
+        outline: none;
+      }
+      .dark .dock-item {
+         background-color: #111827;
+        border: 1px solid #374151;
+      }
+
+      .dock-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dock-label {
+        position: absolute;
+        top: -1.5rem;
+        left: 50%;
+        width: fit-content;
+        white-space: pre;
+        border-radius: 0.375rem;
+        border: 1px solid #374151;
+        background-color: #111827;
+        padding: 0.125rem 0.5rem;
+        font-size: 0.75rem;
+        color: #fff;
+        transform: translateX(-50%);
+      }
+
+      /* CardSwap CSS */
+      .card-swap-container {
+        position: relative;
+        transform-origin: center center;
+        perspective: 900px;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card-swap-container .card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        transform-style: preserve-3d;
+        will-change: transform;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      
+      .dark .card-swap-container .card {
+        border-color: #374151;
+        background: #1f2937;
+      }
+
+      /* FlowingMenu CSS */
+      .menu-wrap {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .menu {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .menu__item {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        box-shadow: 0 -1px #d1d5db;
+      }
+      .dark .menu__item {
+        box-shadow: 0 -1px #374151;
+      }
+
+      .menu__item-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        position: relative;
+        cursor: pointer;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        font-weight: 600;
+        font-size: 4vh;
+      }
+
+      .menu__item-link:hover {
+        color: #1A1A1A;
+      }
+      .dark .menu__item-link:hover {
+        color: #FDFBF6;
+      }
+
+      .marquee {
+        position: absolute;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        background: #fff;
+        transform: translate3d(0, 101%, 0);
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .dark .marquee {
+        background: #1A1A1A;
+      }
+
+      .marquee__inner-wrap {
+        height: 100%;
+        width: 100%;
+        transform: translate3d(0, -101%, 0);
+      }
+
+      .marquee__inner {
+        display: flex;
+        align-items: center;
+        position: relative;
+        height: 100%;
+        width: fit-content;
+        will-change: transform;
+        animation: marquee 15s linear infinite;
+      }
+
+      .marquee span {
+        white-space: nowrap;
+        text-transform: uppercase;
+        font-weight: 600;
+        font-size: 4vh;
+        line-height: 1.2;
+        padding: 1vh 1vw 0;
+      }
+
+      .marquee__img {
+        width: 20vh;
+        height: 7vh;
+        margin: 0 2vw;
+        border-radius: 0.5rem;
+        background-size: cover;
+        background-position: 50% 50%;
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+
+    <!-- Analytics Placeholder -->
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', 'YOUR_PIXEL_ID');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"
+    /></noscript>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "DeclutterHub NG",
+      "url": "https://declutterhub.ng/",
+      "logo": "https://declutterhub.ng/logo.png",
+      "sameAs": [
+        "https://www.facebook.com/declutterhubng",
+        "https://www.twitter.com/declutterhubng",
+        "https://www.instagram.com/declutterhubng"
+      ]
+    }
+    </script>
+
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').then(registration => {
+            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+          }, err => {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
